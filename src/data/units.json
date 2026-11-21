@@ -15,7 +15,7 @@
     "cost": 35,
     "hp": 16,
     "speed": 55,
-    "pileDamage": 4,
+    "pileDamage": 3,
     "haul": 6,
     "sendCooldown": 2.5,
     "pushbackScale": 0.35,

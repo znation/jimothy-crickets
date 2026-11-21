@@ -78,9 +78,9 @@ describe("save", () => {
 describe("upgrades", () => {
   it("change unit stats and the economy without touching the originals", () => {
     const level = levelById("1-1")!;
-    const out = applyUpgrades(content, level, upgrades, { "cricket.hp": 2, "possum.cost": 1, trickle: 3, "rat.chew": 1 });
+    const out = applyUpgrades(content, level, upgrades, { "cricket.hp": 2, "cricket.cost": 1, trickle: 3, "rat.chew": 1 });
     expect(out.content.units.cricket.hp).toBe(content.units.cricket.hp + 2);
-    expect(out.content.units.possum.cost).toBe(content.units.possum.cost - 4);
+    expect(out.content.units.cricket.cost).toBe(content.units.cricket.cost - 1);
     expect(out.level.economy.trickle).toBe(level.economy.trickle + 1.5);
     expect(out.content.units.rat.traits!.sapper!.chewDps).toBeCloseTo(content.units.rat.traits!.sapper!.chewDps * 1.3);
     expect(content.units.cricket.hp).toBe(4);

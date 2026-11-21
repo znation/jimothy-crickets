@@ -304,6 +304,10 @@ function distracted(st: SimState, d: DefenseState, events: SimEvent[]): boolean 
     d.windupTicks = 0; // it forgets whoever it was about to swat
     d.windupTarget = -1;
     events.push({ type: "defenseDistracted", index: d.index, uid: u.uid, unit: u.def.id });
+    // Staring costs the favourite something: a stunning defense (the motion light) holds its
+    // favourite in place while it stares. Biting and swatting defenses don't — the squirrel
+    // outruns the dog, the crow flaps out of broom range.
+    if (d.def.effect.stun) hit(st, d, u, events);
     return true;
   }
   return false;

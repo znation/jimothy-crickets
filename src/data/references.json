@@ -13,7 +13,7 @@
   },
   "1-4": {
     "seed": 1,
-    "inputs": [[701,"possum",0],[851,"possum",0],[1001,"possum",0],[1151,"possum",0],[1301,"possum",0],[2451,"possum",0],[2601,"possum",0],[2751,"possum",0],[2901,"possum",0],[3051,"possum",0],[3961,"possum",0],[4111,"possum",0],[4261,"possum",0],[4411,"possum",0],[4561,"possum",0]]
+    "inputs": [[301,"possum",0],[451,"possum",0],[601,"possum",0],[1351,"possum",0],[1501,"possum",0],[1651,"possum",0],[2401,"possum",0],[2551,"possum",0],[2701,"possum",0],[3391,"possum",0],[3541,"possum",0],[3691,"possum",0],[4261,"possum",0],[4411,"possum",0],[4561,"possum",0],[5190,"possum",0],[5340,"possum",0],[5490,"possum",0],[6120,"possum",0]]
   },
   "1-5": {
     "seed": 1,
@@ -37,7 +37,7 @@
   },
   "2-5": {
     "seed": 1,
-    "inputs": [[858,"possum",1],[1008,"possum",1],[1158,"possum",1],[1308,"possum",1],[1458,"possum",1],[1608,"possum",1],[1758,"possum",1],[1908,"possum",1],[3258,"possum",1],[3408,"possum",1],[3558,"possum",1],[3708,"possum",1],[3858,"possum",1],[4008,"possum",1],[4158,"possum",1],[4308,"possum",1],[4458,"possum",1],[4608,"possum",1],[5949,"possum",1],[6099,"possum",1],[6249,"possum",1],[6399,"possum",1],[6549,"possum",1],[6699,"possum",1],[6849,"possum",1]]
+    "inputs": [[515,"possum",1],[665,"possum",1],[815,"possum",1],[965,"possum",1],[1115,"possum",1],[2015,"possum",1],[2165,"possum",1],[2315,"possum",1],[2465,"possum",1],[2615,"possum",1],[3369,"possum",1],[3519,"possum",1],[3669,"possum",1],[3819,"possum",1],[3969,"possum",1],[4119,"possum",1],[4955,"possum",1],[5105,"possum",1],[5255,"possum",1],[5405,"possum",1],[5555,"possum",1],[5705,"possum",1],[6497,"possum",1]]
   },
   "3-1": {
     "seed": 1,

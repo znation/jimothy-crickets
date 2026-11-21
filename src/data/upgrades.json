@@ -1,6 +1,6 @@
 [
   { "id": "cricket.hp", "unit": "cricket", "costs": [4, 8, 12], "effect": { "stat": "hp", "add": 1 } },
-  { "id": "possum.cost", "unit": "possum", "costs": [4, 8, 12], "effect": { "stat": "cost", "add": -4 } },
+  { "id": "cricket.cost", "unit": "cricket", "costs": [4, 8, 12], "effect": { "stat": "cost", "add": -1 } },
   {
     "id": "squirrel.speed",
     "unit": "squirrel",
