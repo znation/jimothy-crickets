@@ -1115,7 +1115,9 @@ still open; the build uses the plan's defaults until then.
   each level's reference wins headlessly with ≥ 40 % of the night left. The first balance pass
   (`npm run tune`) shows a usable ramp: the plain bot wins 1-1 to 1-4 and fails 1-5. Its best
   strategy differs by level: bunched crickets beat the broom on 1-3, and possum rushes win 1-4 and
-  1-5. The possum may be too strong; that's for the playtest to say. A minimal save is in (best
+  1-5. *The possum was too strong — fixed in the 2026-11-21 balance pass (see M7's balance notes
+  and the README's status section); the playtest should confirm the new 2-moon ceiling on 1-4.* A
+  minimal save is in (best
   moons, recruits, settings), ahead of M6.
 
 ### M5 — Art pipeline and style lock (README step 7, started early)

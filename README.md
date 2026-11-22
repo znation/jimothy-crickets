@@ -195,6 +195,13 @@ milestone section tracks progress. The whole campaign is playable in the browser
 - **20 levels in 4 areas** (alley, back yards, cul-de-sac, strip mall), one to three lanes, all five
   friends and all five defenses. Every level has a stored winning solution that CI replays, and a
   difficulty-curve check keeps each area's ramp in order.
+- **Balanced against the strategy search:** `npm run tune` plays every single-unit strategy and
+  two-unit mix on every level. Its first pass found the possum was both the best tank *and* the
+  best attacker per snack — possum-only clears won 1-4, 1-5 and 2-5 while every other single unit
+  lost. Fixed by cutting its pile damage to 3, making the motion light stun the possum it stares
+  at (baiting used to be a free disable), and moving the shop's cost-reduction upgrade to the
+  cricket. Levels 1-4, 1-5 and 2-5 were retuned to match, and hand-played to confirm the possum
+  rush now earns 2 moons on 1-4 where it used to max the level.
 - **The full loop:** in-level snacks, unit bar with press-and-hold, lane buttons, night timer,
   moons, the soft "night ends" card, recruits, acorns, the upgrade shop, saves with an
   export/import code, settings, a tutorial, and first-time pictures of new defenses and friends.
