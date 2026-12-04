@@ -161,7 +161,7 @@ a children's book about a raccoon, animated lightly. Not retro pixel art, not co
 
 Concept art lives in [`concept-art/`](concept-art/) (SDXL-Turbo; see its README). The game's art is
 painted the same way and cut out into sprite atlases: see [`art/README.md`](art/README.md) for the
-pipeline and [`docs/style-guide.md`](docs/style-guide.md) for the look and the (provisional) picks.
+pipeline and [`docs/style-guide.md`](docs/style-guide.md) for the look and the approved picks.
 
 ---
 
@@ -214,11 +214,12 @@ milestone section tracks progress. The whole campaign is playable in the browser
   and iOS projects. A GitHub workflow builds all of them; Android and iOS can't be built on this
   machine.
 - **Painted art** for every character, defense, pile, background and icon, with four extra poses
-  for Jimothy and story cards for each area and the finale. The picks are provisional until Zach
-  approves them.
+  for Jimothy and story cards for each area and the finale. Zach approved the look on 2026-12-04;
+  the two fixes from that review (a grey rat to match the style guide, and the faded court circle
+  cleaned out of the cul-de-sac background) are in.
 - **Store art** (feature graphic, capsules, screenshots per device) rendered from the game into
   `art/store/`.
-- **Still to do:** the playtest, real-device checks, art approval, store accounts and launch.
+- **Still to do:** the playtest, real-device checks, store accounts and launch.
 
 Where the open questions below needed an answer to build anything, the build uses the plan's
 proposed answers (§6 of the plan) as working defaults. They stay open until Zach confirms them.

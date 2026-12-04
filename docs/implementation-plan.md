@@ -3,7 +3,7 @@
 Status: **in progress.** The whole campaign is playable on the web, with painted art, CC0 sound
 and music, story cards, and store art rendered from the game. M1 and M3 are done. Everything else
 is built; what's left needs people, devices or accounts:
-- Zach approves the art (the picks are provisional) and answers §14.
+- Zach answers §14. (The art was approved 2026-12-04; see the style guide's status.)
 - The playtest and the §11.6 real-device checklist.
 - Store accounts, the Play closed test and TestFlight, then the launches (M9).
 
@@ -1132,10 +1132,11 @@ M5 can run in parallel with M3–M4: generation runs overnight on idle CPU, not 
 - Produce area 1's assets: cricket, possum, squirrel, sprinkler, broom neighbor, area-1 pile
   stages, alley background, Jimothy commander poses, core UI icons.
 - **Exit:** area 1 runs with real art at all §10.3 sizes. Zach approves the look.
-- **Progress:** built. Every sprite, background, prop and icon in the game is painted, with
-  **provisional** picks: Zach still needs to approve them (the style guide lists Claude's picks
-  and why). The notes below run in the order the work happened, so early ones are superseded by
-  later ones.
+- **Progress:** built. Every sprite, background, prop and icon in the game is painted. Zach
+  approved the look on 2026-12-04 (the style guide lists the picks and why); the review's two
+  fixes — a grey rat (`rat-side` 33000) and the cul-de-sac background's faded court circle
+  patched out — are in. The notes below run in the order the work happened, so early ones are
+  superseded by later ones.
   - **Pipeline** (`art/README.md`):
     - `tools/asset_gen/generate.py`: prompt sets as data, candidates with prompt hashes and
       sidecars, contact sheets, named framings so earlier picks stay reproducible
