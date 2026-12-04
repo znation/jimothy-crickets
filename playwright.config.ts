@@ -8,8 +8,9 @@ export default defineConfig({
   snapshotPathTemplate: "{testDir}/__screenshots__/{projectName}/{arg}{ext}",
   timeout: 60_000,
   fullyParallel: true,
-  // Playwright's WebKit build occasionally fails a navigation with "internal error"; one retry on
-  // CI keeps that from failing a run, and the report still flags the test as flaky.
+  // One retry on CI: WebKit's runner is slow enough that a 50 s wait for the finale text has
+  // timed out there once (run 43856825030) and passed on the retry. No navigation or
+  // "internal error" failures appear in the last 40 CI runs, so this is not covering for those.
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
   use: { baseURL: "http://127.0.0.1:4173", trace: "retain-on-failure" },

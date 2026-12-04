@@ -1,8 +1,18 @@
 import { expect, test, type Page } from "@playwright/test";
 
 // Screenshot comparisons (plan §11.4). Every shot uses ?still=<tick>, which draws one
-// deterministic frame. Baselines are generated on GitHub's runners (fonts and anti-aliasing differ
-// between machines) by the update-screenshots workflow, so these run only when VISUAL=1 (CI).
+// deterministic frame. Baselines are generated on GitHub's runners by the update-screenshots
+// workflow, so these run only when VISUAL=1 (CI).
+//
+// The gate is near-exact, sized by measurement. On CI, where this spec runs, it is zero: two
+// update-screenshots runs of one build produced byte-identical PNGs for all 21 shots in all three
+// browsers. A real change is far bigger — the areas 2-4 nerf moved 10,594 pixels on the 4-5 phone
+// shot and 126 on the 3-4 ultrawide shot, while the levels it did not touch moved 0. The old 1%
+// ratio at Playwright's default 0.2 threshold passed that nerf as a green run.
+// 16 pixels keeps 8x of margin under the smallest change. A local VISUAL=1 run against CI-made
+// baselines is a different machine and differs by up to ~100 pixels; that is noise, not a
+// regression, and is why the gate's numbers are CI's. `threshold` still ignores sub-0.1 fuzz.
+const PIXELS = { threshold: 0.1, maxDiffPixels: 16 };
 
 const SAVE = {
   version: 1,
@@ -24,7 +34,7 @@ async function shot(page: Page, url: string, name: string, size: { width: number
     expect(await page.evaluate("window.__jc.level")).toBe(q.get("level"));
   }
   expect(await page.evaluate("window.__jc.painted")).toBe(true);
-  await expect(page).toHaveScreenshot(`${name}.png`, { maxDiffPixelRatio: 0.01 });
+  await expect(page).toHaveScreenshot(`${name}.png`, PIXELS);
 }
 
 const DESKTOP = { width: 1280, height: 720 };
@@ -49,7 +59,7 @@ test("map and shop", async ({ page }) => {
   await page.goto("/?still=400");
   await page.waitForSelector("html[data-still=ready]");
   await page.getByRole("button", { name: "Play" }).click();
-  await expect(page).toHaveScreenshot("map.png", { maxDiffPixelRatio: 0.01 });
+  await expect(page).toHaveScreenshot("map.png", PIXELS);
   await page.getByRole("button", { name: "Shop" }).click();
-  await expect(page).toHaveScreenshot("shop.png", { maxDiffPixelRatio: 0.01 });
+  await expect(page).toHaveScreenshot("shop.png", PIXELS);
 });
