@@ -18,7 +18,7 @@
     { "def": "fence", "pos": [1100, 753], "lane": 2 },
     { "def": "broomNeighbor", "pos": [1350, 699] }
   ],
-  "economy": { "startSnacks": 70, "trickle": 7.5 },
-  "nightLength": 200,
+  "economy": { "startSnacks": 75, "trickle": 8 },
+  "nightLength": 215,
   "moons": [0, 55, 85]
 }

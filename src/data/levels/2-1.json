@@ -13,7 +13,7 @@
     { "def": "sprinkler", "pos": [800, 607] },
     { "def": "sprinkler", "pos": [1250, 558] }
   ],
-  "economy": { "startSnacks": 50, "trickle": 6.5 },
-  "nightLength": 170,
+  "economy": { "startSnacks": 55, "trickle": 7 },
+  "nightLength": 185,
   "moons": [0, 60, 90]
 }

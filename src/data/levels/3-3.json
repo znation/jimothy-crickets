@@ -17,7 +17,7 @@
     { "def": "broomNeighbor", "pos": [900, 756] },
     { "def": "yardDog", "pos": [1350, 599] }
   ],
-  "economy": { "startSnacks": 70, "trickle": 7.5 },
-  "nightLength": 200,
+  "economy": { "startSnacks": 75, "trickle": 8 },
+  "nightLength": 215,
   "moons": [0, 55, 85]
 }

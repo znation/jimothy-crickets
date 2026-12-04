@@ -1243,6 +1243,11 @@ M5 can run in parallel with M3–M4: generation runs overnight on idle CPU, not 
       moons except on 2-4 and 3-1, the levels built around them. `npm run tune` shows each level's
       best strategy; areas 3 and 4 mostly need a rat-led mix.
     - Every lane faces something, usually something different (`node tools/lanes.ts`).
+    - Areas 2–4 got a uniform gentle nerf (2026-12-04) after Zach's playthrough felt too hard
+      from area 2 on: nights +10–20 s, start snacks +5–10, trickle +0.5–1 per level; area 1 and
+      every defense layout untouched. The naive bot now fails only 3-1 and 4-5 (it throws every
+      unit at 3-1's layered sprinklers and dogs and loses 70 of 94; a human reading the tooltips
+      does better). Optimized play still wins everywhere with ~50 % of the night left.
     - The best strategy found varies by level: possum pushes, bunched crickets, crows over
       fences, rat-led mixes.
   - **Input and presentation:**

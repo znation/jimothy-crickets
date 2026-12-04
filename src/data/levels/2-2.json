@@ -14,7 +14,7 @@
     { "def": "sprinkler", "pos": [750, 611] },
     { "def": "yardDog", "pos": [1250, 598] }
   ],
-  "economy": { "startSnacks": 50, "trickle": 6.5 },
-  "nightLength": 180,
+  "economy": { "startSnacks": 55, "trickle": 7 },
+  "nightLength": 195,
   "moons": [0, 60, 90]
 }

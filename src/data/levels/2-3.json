@@ -14,7 +14,7 @@
     { "def": "sprinkler", "pos": [900, 599] },
     { "def": "broomNeighbor", "pos": [1350, 564] }
   ],
-  "economy": { "startSnacks": 60, "trickle": 6.5 },
-  "nightLength": 190,
+  "economy": { "startSnacks": 65, "trickle": 7 },
+  "nightLength": 205,
   "moons": [0, 60, 90]
 }
