@@ -17,6 +17,13 @@ async function shot(page: Page, url: string, name: string, size: { width: number
   await page.setViewportSize(size);
   await page.goto(url);
   await page.waitForSelector("html[data-still=ready]");
+  // A frame drawn during boot freezes the attract level's vector fallbacks instead of the level
+  // asked for, and the pixels then differ everywhere. Check what was actually drawn first.
+  const q = new URL(url, "http://x").searchParams;
+  if (q.get("replay") === "reference") {
+    expect(await page.evaluate("window.__jc.level")).toBe(q.get("level"));
+  }
+  expect(await page.evaluate("window.__jc.painted")).toBe(true);
   await expect(page).toHaveScreenshot(`${name}.png`, { maxDiffPixelRatio: 0.01 });
 }
 

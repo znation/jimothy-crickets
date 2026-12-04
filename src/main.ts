@@ -53,6 +53,14 @@ async function main() {
       const v = app.view;
       return { cssW: v.cssW, cssH: v.cssH, dpr: v.dpr, scale: v.scale, ox: v.ox, oy: v.oy };
     },
+    /** Whether the painted atlas is installed; false means the vector fallbacks are showing. */
+    get painted() {
+      return atlas !== null;
+    },
+    /** The level the current session is playing, or null before one starts. */
+    get level() {
+      return app.screen?.session?.level.id ?? null;
+    },
     save: () => structuredClone(save.data),
   };
   void platform.orientation.lockLandscape();

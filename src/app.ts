@@ -30,6 +30,8 @@ export class App {
   private backdropLevel = levels[0]!.id;
   private raf = 0;
   private last = 0;
+  /** False until start(): no frame is drawn before boot finishes (see wake()). */
+  private started = false;
   private debug: DebugOverlay | null = null;
   private frameSamples: number[] = [];
   /** ?still=<tick> (debug, screenshots): draw that sim tick once, frozen. */
@@ -80,6 +82,7 @@ export class App {
   }
 
   start() {
+    this.started = true;
     if (this.params.has("stress")) return this.stress();
     if (this.params.has("daily")) return void this.playDaily({ skipIntro: this.params.has("skipIntro") });
     const levelId = this.params.get("level");
@@ -193,9 +196,13 @@ export class App {
     document.documentElement.classList.toggle("large-text", s.largeText);
   }
 
-  /** Make sure a frame is coming. The loop stops itself when nothing is animating. */
+  /**
+   * Make sure a frame is coming. The loop stops itself when nothing is animating. Frames are held
+   * until start(): the ResizeObserver fires during boot, and a frame drawn then predates the atlas
+   * and the ?level= choice, so a still capture would freeze the vector fallbacks of the wrong level.
+   */
   wake() {
-    if (!this.raf && !document.hidden) {
+    if (this.started && !this.raf && !document.hidden) {
       this.last = 0;
       this.raf = requestAnimationFrame(this.frame);
     }

@@ -48,8 +48,11 @@ export async function loadAtlas(set: string, base = "./atlas/"): Promise<Atlas |
 function loadImage(src: string) {
   return new Promise<HTMLImageElement>((resolve, reject) => {
     const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = reject;
+    // WebKit defers decoding, and drawImage on an undecoded image paints nothing: a frame drawn
+    // before the decode lands shows the vector fallbacks instead of the painted art. Decode before
+    // resolving so setAtlas only ever installs images that can actually be drawn.
+    img.onload = () => void img.decode().then(() => resolve(img), () => resolve(img));
+    img.onerror = () => reject(new Error(`atlas image not found: ${src}`));
     img.src = src;
   });
 }
